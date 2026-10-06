@@ -69,7 +69,7 @@ button { font-family: inherit; cursor: pointer; }
 .tab-panel.active { display: block; }
 
 /* ---------- shared: stats / section label ---------- */
-.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 26px; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 26px; }
 .stat { background: var(--bg-raised); padding: 12px 16px; }
 .stat .label { color: var(--ink-faint); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
 .stat .value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -94,7 +94,7 @@ button { font-family: inherit; cursor: pointer; }
 .pd-legend .sw { width: 8px; height: 8px; display: inline-block; margin-right: 4px; vertical-align: middle; }
 
 /* ---------- fleet cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; margin-bottom: 10px; }
 .card { background: var(--bg-card); border: 1px solid var(--line); padding: 16px 18px; position: relative; cursor: pointer; transition: border-color 0.15s; }
 .card:hover { border-color: var(--ink-faint); }
 .card.alert { border-color: var(--red-dim); } .card.done { border-color: var(--accent-dim); } .card.offline { opacity: 0.5; }
@@ -415,3 +415,30 @@ footer { color: var(--ink-faint); font-size: 11px; text-align: center; padding-t
 .jt-extra > summary span:first-child::before { content: "▸ "; }
 .jt-extra[open] > summary span:first-child::before { content: "▾ "; }
 .jt-extra .db-table td { max-width: 720px; }
+
+/* ---------- responsive: tablet / mobile ----------
+   Below ~900px (tablet): the plan-checklist split pane's fixed 300px
+   sidebar is trimmed rather than dropped, since there's still room for it
+   beside the detail pane.
+   Below ~680px (phone): layout that assumed side-by-side space (the split
+   pane, the tab bars) switches to stacked/scrollable; anything with a
+   fixed min-width that could force horizontal page overflow (the queue
+   form) is let go full-width instead. Tables keep their own horizontal
+   scroll (.db-table-wrap) rather than reflowing -- a scrollable table
+   beats a mangled one on a narrow screen. */
+@media (max-width: 900px) {
+  .pc-sidebar { width: 220px; }
+}
+@media (max-width: 680px) {
+  #app { padding-left: 14px; padding-right: 14px; }
+  .tab-bar, .subtab-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab-btn, .subtab-btn { flex-shrink: 0; }
+  .pc-split { flex-direction: column; min-height: 0; }
+  .pc-sidebar { width: 100%; max-height: 240px; border-right: none; border-bottom: 1px solid var(--line); }
+  .pc-detail { padding: 16px 2px; }
+  .ctl-row { flex-direction: column; align-items: stretch; }
+  .ctl-queue-form { min-width: 0; }
+  .sd-stats { gap: 14px; text-align: left; }
+  .sd-head { flex-direction: column; }
+  .db-table-wrap { -webkit-overflow-scrolling: touch; }
+}

@@ -16,9 +16,16 @@ const proxyTarget = process.env.MASTER_DEV_PROXY_TARGET || "ws://localhost:8765"
 export default defineConfig({
   base: "./",
   server: {
+    // Bind 0.0.0.0 (not just localhost) so the dev server is reachable
+    // from phones/tablets on the same network -- matches the master's own
+    // default (MASTER_HOST, see server/master.js).
+    host: true,
     proxy: {
       "/view": { target: proxyTarget, ws: true },
       "/report": { target: proxyTarget, ws: true },
     },
+  },
+  preview: {
+    host: true,
   },
 });
